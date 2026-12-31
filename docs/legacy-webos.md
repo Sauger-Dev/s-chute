@@ -25,5 +25,6 @@ ships Chromium 53.
 
 ## Tested
 
-Checked in Electron 1.4.16 at 1920x1080 against the project's fake Silo server. Not yet run on a TV.
-`legacy.css` assumes that window size and was checked at the default text size only.
+Reported working on an LG TV with webOS 4.10.0 (2026-12-31). Also checked in Electron 1.4.16 at
+1920x1080 against the project's fake Silo server. `legacy.css` assumes that window size and was
+checked at the default text size only.
