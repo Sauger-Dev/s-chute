@@ -44,6 +44,8 @@ entities.json
 
 ## Local profiling output (npm run perf:scroll)
 dist-perf/
+dist-legacy/
+out-legacy/
 perf-results/
 
 ## Playwright MCP browser output (snapshots, screenshots, logs)

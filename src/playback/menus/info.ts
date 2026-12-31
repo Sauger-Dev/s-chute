@@ -48,6 +48,9 @@ export function selectedAudio(
   return index === undefined ? undefined : media.audioTracks[index];
 }
 
+// A letter or digit of any script. Written without \p{…}, which Chromium 53 (webOS 4) cannot run.
+const NOT_PUNCTUATION = /[^!-/:-@[-`{-\u00bf\u2000-\u206f]/;
+
 const CHANNEL_WORD = /^(\d(\.\d)?|\d+ch|ch|channels?|stereo|mono|surround|atmos)$/i;
 
 /**
@@ -57,7 +60,7 @@ const CHANNEL_WORD = /^(\d(\.\d)?|\d+ch|ch|channels?|stereo|mono|surround|atmos)
 export function informativeTitle(title: string | null | undefined): string | null {
   const text = title?.trim();
   if (!text) return null;
-  const words = text.split(/[\s·,/|]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+  const words = text.split(/[\s·,/|]+/).filter((word) => NOT_PUNCTUATION.test(word));
   const adds = words.some(
     (word) => !(isLanguageWord(word) || isAudioCodecWord(word) || CHANNEL_WORD.test(word)),
   );

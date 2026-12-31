@@ -33,6 +33,8 @@ const Key = memo(function Key({ spec, onPress, onFocused }: KeyProps) {
       focusKey={keyFocusKey(spec.id)}
       className={`osk-key osk-key-${spec.kind}`}
       style={{ gridColumn: `span ${spec.span}` }}
+      // The legacy build has no Grid (src/legacy/legacy.css) and sizes a wide key by this.
+      data-span={spec.span}
       aria-label={words ?? spec.id}
       data-testid={`osk-${spec.id}`}
       onClick={() => onPress(spec)}

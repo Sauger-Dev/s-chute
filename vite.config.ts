@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { appBuild } from './build/appBuild.ts';
@@ -29,10 +30,21 @@ const ci = Boolean(process.env.CI);
 // stryker.config.mjs sets this: a mutation run only needs the tests of src/ (see there).
 const mutation = Boolean(process.env.SILO_MUTATION);
 
+// `vite build --mode legacy` (npm run build:legacy) builds for webOS 4.x (Chromium 53) into
+// dist-legacy/: the same app behind an entry that adds what that engine lacks (src/legacy/).
+const legacyEntry: Plugin = {
+  name: 'legacy-entry',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replace('/src/main.tsx', '/src/legacy/main.ts'),
+  },
+};
+
 export default defineConfig(({ command, mode }) => ({
   base: './',
   plugins: [
     react(),
+    ...(mode === 'legacy' ? [legacyEntry] : []),
     webosHtml(),
     {
       name: 'third-party-notices',
@@ -55,7 +67,8 @@ export default defineConfig(({ command, mode }) => ({
     ? { proxy: { '/api': { target: siloServer, changeOrigin: true, secure: true } } }
     : {},
   build: {
-    target: 'chrome79',
+    target: mode === 'legacy' ? 'chrome53' : 'chrome79',
+    ...(mode === 'legacy' ? { outDir: 'dist-legacy' } : {}),
     // `vite build --mode perf` (npm run perf:scroll) is the local profiling build: readable
     // function names for the CPU profile, written next to dist/ so it never replaces the bundle.
     ...(mode === 'perf' ? { minify: false, outDir: 'dist-perf' } : {}),

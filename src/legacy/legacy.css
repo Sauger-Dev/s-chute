@@ -1,0 +1,213 @@
+/* Stand-ins for what Chromium 53 (webOS 4.x) does not know: CSS Grid (57), min()/max() (79) and
+   display: contents (65). Loaded after the app's styles by the legacy build only. No `gap` here:
+   margins are written out. The values assume the TV's 1920x1080 window. */
+
+/* ---- min() and max() ---- */
+.player-osd {
+  min-height: 46vh;
+}
+.player-osd-top {
+  height: 18vh;
+}
+.toast {
+  max-width: 900px;
+}
+.menu {
+  left: var(--menu-left, calc(100vw - 88px - var(--menu-width)));
+}
+.dialog-report {
+  max-width: 1200px;
+}
+.detail-actions {
+  max-width: calc(95vw - 100px);
+}
+.detail-episode-grid .grid-viewport {
+  height: calc(100vh - 70px - 48px * var(--text-scale));
+  max-height: var(--grid-rows-height);
+}
+.library-stage[data-featured='true'] {
+  --hero-h: 760px;
+}
+.home[data-featured='true'] {
+  --hero-h: calc(65vh + var(--bar-h));
+}
+.badge-stack-left-edge,
+.badge-stack-right-edge {
+  --rail-inset: calc(4px + var(--foot-space) + var(--badges-foot) * var(--badge-step));
+}
+.badge-picture {
+  max-width: 60px;
+}
+:root.no-flex-gap body .for-you-title .btn > svg {
+  margin-right: 14px;
+}
+.lib-tool-sort .lib-tool-icon {
+  margin-right: 12px;
+}
+
+/* ---- display: contents ---- */
+.player-end-next {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.detail-chips,
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ---- Grid: definition lists and columns ---- */
+.platform dl {
+  display: flex;
+  flex-wrap: wrap;
+}
+.platform dt {
+  width: 280px;
+  margin: 0 24px 8px 0;
+}
+.platform dd {
+  width: calc(100% - 304px);
+  margin: 0 0 8px;
+}
+.media-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.media-grid > * {
+  width: 31%;
+}
+
+/* ---- PIN entry ---- */
+.pin-dots {
+  display: flex;
+}
+.pin-dots > span {
+  width: 24px;
+  margin: 0 8px;
+}
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  width: 396px;
+}
+.pad .btn {
+  width: 120px;
+  margin: 0 12px 12px 0;
+}
+
+/* ---- On-screen keyboard: seven keys of 75 px, 8 px apart ---- */
+.osk {
+  display: flex;
+  flex-wrap: wrap;
+  width: 581px;
+}
+.osk-key {
+  width: 75px;
+  margin: 0 8px 8px 0;
+}
+.osk-key[data-span='2'] {
+  width: 158px;
+}
+.osk-key[data-span='3'] {
+  width: 241px;
+}
+.osk-key[data-span='4'] {
+  width: 324px;
+}
+
+/* ---- Card badges ---- */
+.badge-foot,
+.badge-rails {
+  display: flex;
+  justify-content: space-between;
+}
+.badge-foot {
+  align-items: flex-end;
+}
+.badge-foot > .badge-stack,
+.badge-rails > .badge-stack {
+  min-width: 0;
+}
+.badge-stack-right-edge,
+.badge-stack-bottom-right {
+  margin-left: auto;
+}
+.badge-stack > .badge {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- Detail page: cover and head in one line, the body below both ---- */
+.detail-hero-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.detail-hero-grid > .detail-poster {
+  flex: none;
+  margin-right: 40px;
+}
+.detail-hero-grid > .detail-head {
+  flex: 0 1 800px;
+  align-self: flex-start;
+  min-width: 0;
+}
+.detail-hero-grid > .detail-body {
+  flex: 0 0 100%;
+  margin-top: 16px;
+}
+
+/* ---- Player ---- */
+.player-osd-row {
+  display: flex;
+}
+.player-osd-titles,
+.player-osd-menus {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.player-osd-transport {
+  flex: none;
+  margin: 0 12px;
+}
+.player-osd-menus {
+  display: flex;
+  justify-content: flex-end;
+}
+.player-osd-menus > * {
+  min-width: var(--target);
+  margin-left: 1px;
+}
+.player-info {
+  display: flex;
+}
+.player-info-column {
+  flex: 1 1 0;
+}
+.player-info-column + .player-info-column {
+  margin-left: 32px;
+}
+.player-pause-cast {
+  display: flex;
+  justify-content: space-between;
+}
+.player-pause-cast > li {
+  width: 148px;
+}
+
+/* ---- Calendar ---- */
+.calendar-days {
+  display: flex;
+}
+.calendar-days > * {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-right: 8px;
+}
+.calendar-days > :last-child {
+  margin-right: 0;
+}
