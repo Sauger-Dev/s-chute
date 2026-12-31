@@ -1063,6 +1063,8 @@ test('Settings: Show Next Up "10 seconds before the end" writes the seconds and 
   await expect(dialog).toHaveCount(0);
   await expect(row).toBeFocused();
   await expect(row).toContainText('10 Sekunden vor dem Ende');
+  // The row shows the time once the first write is answered, and opens again after the last one.
+  await expect(row).toHaveAttribute('aria-disabled', 'false');
   expect(settingPuts(seen)).toEqual([
     ['playback.next_up_prompt_seconds', JSON.stringify({ value: 10 })],
     ['playback.next_up_enabled', JSON.stringify({ value: true })],
@@ -1090,6 +1092,7 @@ test('Settings: Show Next Up "Aus" writes the switch only, and the end of an epi
   await page.keyboard.press('Enter');
   await expect(dialog).toHaveCount(0);
   await expect(row).toContainText('Aus');
+  await expect(row).toHaveAttribute('aria-disabled', 'false');
   expect(settingPuts(seen)).toEqual([
     ['playback.next_up_enabled', JSON.stringify({ value: false })],
   ]);

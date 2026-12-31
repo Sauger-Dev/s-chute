@@ -123,7 +123,10 @@ test('subtitle search: from the page of a title without subtitles, a download be
   const sent = (path: RegExp) =>
     seen.filter((e) => path.test(e.path) && e.body).map((e) => JSON.parse(e.body) as unknown);
   expect(sent(/subtitles\/download$/)).toMatchObject([{ subtitle_id: 'r2' }]);
-  expect(sent(/subtitle-prefs\//)).toMatchObject([{ track_signature: { source: 'downloaded' } }]);
+  // Nothing on the page tells when the choice has been stored.
+  await expect
+    .poll(() => sent(/subtitle-prefs\//))
+    .toMatchObject([{ track_signature: { source: 'downloaded' } }]);
 
   await page.keyboard.press('Enter');
   const chosen = list.getByRole('radio', { name: /Deutsch.*Group2/ });
